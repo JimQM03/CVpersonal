@@ -1,156 +1,163 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="style.css">
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+    <title>Jim Alejandro Quiñones Martínez | Desarrollador Back-End Junior</title>
+    <meta name="description" content="Portafolio y CV digital de Jim Alejandro Quiñones Martínez. Estudiante de 7.º semestre de Ingeniería de Software con enfoque en Back-End, SQL, Python, Node.js y nube.">
+
+    <!-- Open Graph para LinkedIn / WhatsApp -->
+    <meta property="og:title" content="Jim Alejandro Quiñones Martínez — Desarrollador Back-End Junior">
+    <meta property="og:description" content="Estudiante de 7.º semestre de Ingeniería de Software. Java, Python, Node.js, SQL, nube, campañas digitales y e-commerce.">
+    <meta property="og:url" content="https://jimqm03.github.io/CVpersonal/">
+    <meta property="og:type" content="website">
+
+    <link rel="icon" href="img/LogoEmpresaSimple.png" type="image/png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <title>Mi curriculum</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <button id="btnTema"><i class="fas fa-palette"></i> <span>Alternar Tema</span></button>
-    <button id="btnidioma"><i class="fas fa-language"></i> <span>Switch to English</span></button>
-<div class="contenedor-principal" id="VerEspañol">
+    <!-- Barra de navegación superior (se oculta al imprimir) -->
+    <nav class="topbar no-print" aria-label="Navegación principal">
+        <div class="topbar-inner">
+            <a href="#inicio" class="brand">
+                <img src="img/LogoEmpresaSimple.png" alt="" class="brand-logo">
+                <span>Jim Quiñones</span>
+            </a>
+            <div class="nav-links">
+                <a href="#perfil" data-i18n="navPerfil">Perfil</a>
+                <a href="#habilidades" data-i18n="navHabilidades">Habilidades</a>
+                <a href="#experiencia" data-i18n="navExperiencia">Experiencia</a>
+                <a href="#proyectos" data-i18n="navProyectos">Proyectos</a>
+                <a href="#educacion" data-i18n="navEducacion">Educación</a>
+            </div>
+            <div class="nav-actions">
+                <button id="btnIdioma" class="btn-icon" type="button" aria-label="Cambiar idioma">
+                    <i class="fa-solid fa-language"></i> <span id="labelIdioma">EN</span>
+                </button>
+                <button id="btnTema" class="btn-icon" type="button" aria-label="Alternar tema claro/oscuro">
+                    <i class="fa-solid fa-moon" id="iconTema"></i>
+                </button>
+                <a href="CV_Jim_Quinones_v2.pdf" download class="btn-primary-sm" data-i18n="btnDescargar">
+                    <i class="fa-solid fa-file-arrow-down"></i> PDF
+                </a>
+            </div>
+        </div>
+    </nav>
 
+    <main id="inicio" class="contenedor-principal">
+        <!-- Encabezado / Hero -->
+        <header class="cabecera-perfil">
+            <div class="cabecera-info">
+                <h1>Jim Alejandro Quiñones Martínez</h1>
+                <p class="titular" data-i18n="titular">Desarrollador Back-End Junior</p>
+                <p class="meta-contacto">
+                    <span><i class="fa-solid fa-location-dot"></i> Funza, Cundinamarca, Colombia</span>
+                    <a href="tel:+573209735174"><i class="fa-solid fa-phone"></i> (+57) 320 973 5174</a>
+                    <a href="mailto:jimq293@gmail.com"><i class="fa-solid fa-envelope"></i> jimq293@gmail.com</a>
+                </p>
+                <div class="enlaces-sociales no-print">
+                    <a href="https://www.linkedin.com/in/jim-alejandro-qui%C3%B1ones-martinez-447b5a24b/" target="_blank" rel="noopener noreferrer">
+                        <i class="fa-brands fa-linkedin"></i> LinkedIn
+                    </a>
+                    <a href="https://github.com/JimQM03" target="_blank" rel="noopener noreferrer">
+                        <i class="fa-brands fa-github"></i> GitHub
+                    </a>
+                    <a href="https://wa.me/573209735174" target="_blank" rel="noopener noreferrer">
+                        <i class="fa-brands fa-whatsapp"></i> WhatsApp
+                    </a>
+                    <a href="CV_Jim_Quinones_v2.pdf" target="_blank" rel="noopener noreferrer">
+                        <i class="fa-solid fa-file-pdf"></i> <span data-i18n="verPdf">CV en PDF</span>
+                    </a>
+                </div>
+            </div>
+            <div class="foto-perfil">
+                <img src="img/fotoPerfil.jpg" alt="Foto de perfil de Jim Alejandro Quiñones Martínez">
+            </div>
+        </header>
 
-    
-    <center><h1 class="titulo-dominio">DOMINIO PERSONAL</h1></center>
-   <!--  2. Posicionando el Botón (CSS)
-   Para que el botón se quede en la esquina, necesitamos usar una técnica de CSS llamada **`position: fixed;`**. 
-   Esto lo saca del flujo normal del documento y lo fija a la ventana del navegador. -->
-   <div class="cabeceraPerfil">     
-       <div class="texto-perfil">
-        <h2> 
-        Jim Alejandro Quiñones Martinez 
-        </h2>
-        <p> 
-        Estudiante de 5° semestre de Ingeniería de Software en la Universidad de Cundinamarca (UDEC). 
-        Desarrollador con un fuerte enfoque en el ciclo de vida del backend y la gestión avanzada de bases de datos.
-        He implementado soluciones escalables utilizando arquitecturas modernas como bases de datos en la nube (Neon, Turso)
-        y despliegues optimizados en plataformas como Vercel y Render. Mi objetivo profesional es especializarme en 
-        la administración y optimización de datos a gran escala, garantizando siempre la integridad y seguridad de la información.
-       </p>
-       </div>
-       <div class="FotoPerfil">
-        <img src="img/fotoPerfil.jpg" alt="Foto de perfil">
-       </div>
-    </div>
-    <div class="Redes">
-    <a href="tel:3209735174" class="enlace-telefono" target="_blank" title="Llamar">
-        <i class="fa-solid fa-phone"></i>
-        3209735174
-    </a>
-    
-    <a href="https://wa.me/573137738679" target="_blank" title="WhatsApp">
-        <i class="fa-brands fa-whatsapp"></i>
-        3209735174
-    </a>
+        <!-- Perfil Profesional -->
+        <section id="perfil" aria-labelledby="titulo-perfil">
+            <h2 id="titulo-perfil" data-i18n="secPerfil">Perfil Profesional</h2>
+            <p class="texto-cuerpo" data-i18n="textoPerfil">
+                Estudiante de 7.º semestre de Ingeniería de Software con enfoque en desarrollo Back-End con Java, Python, Node.js, bases de datos SQL y despliegue de soluciones en la nube. Experiencia en el desarrollo de una plataforma SaaS para la gestión de inventario, ventas y cartera. Aprendiz constante y proactivo, con disposición para aprender nuevas tecnologías y entender el porqué de las cosas. Busco una oportunidad como trainee o desarrollador junior para seguir formándome, aportar código limpio y resolver problemas en equipo.
+            </p>
+        </section>
 
-    <a href="mailto:tu.correo@ejemplo.com" target="_blank" title="Correo Electrónico">
-        <i class="fa-solid fa-envelope"></i>
-        Jimq293@gmail.com
-    </a>
-    
-    <a href="https://www.instagram.com/cromatic.echo/" target="_blank" title="Instagram">
-        <i class="fa-brands fa-instagram"></i>
-        Cromatic.echo
-    </a>
-    
-    <a href="https://www.facebook.com/Cromatic.Echo/" target="_blank" title="Facebook">
-        <i class="fa-brands fa-facebook-f"></i>
-        JimQM
-    </a>
-    </div>
-    <h2>HABILIDAES</h2>
-   
-     <div class="habilidades">
-         
-       <ul>
+        <!-- Habilidades Técnicas y Digitales -->
+        <section id="habilidades" aria-labelledby="titulo-habilidades">
+            <h2 id="titulo-habilidades" data-i18n="secHabilidades">Habilidades Técnicas y Digitales</h2>
+            <div class="habilidades-grid" id="contenedorHabilidades"></div>
+        </section>
 
-        <!--
-        ESTE SECTOR FUE REMPLAZADO POR UN ARRAY DE JAVASCRIPT
-       <li>JavaScrip</li>
-       <li>Python</li>
-       <li>HTML</li>
-       <li>MySQL</li>
-       -->
+        <!-- Experiencia Laboral -->
+        <section id="experiencia" aria-labelledby="titulo-experiencia">
+            <h2 id="titulo-experiencia" data-i18n="secExperiencia">Experiencia</h2>
+            <article class="item-cv">
+                <div class="item-cabecera">
+                    <div>
+                        <h3 data-i18n="expCargo">Consultor de Soluciones SaaS</h3>
+                        <p class="item-subtitulo">Ferregrifos Argelia</p>
+                    </div>
+                    <time class="item-fecha" data-i18n="expFecha">Febrero 2025 – Actualidad</time>
+                </div>
+                <ul class="lista-impacto" id="listaExp"></ul>
+                <p class="referencia-laboral"><strong data-i18n="refLabel">Referencia laboral:</strong> (+57) 322 782 7746</p>
+            </article>
+        </section>
 
-       </ul> 
-    </div> 
-    
-    <section class="proyectosEsp" id="seccionProyectos">
-    <h2><center>Mis Proyectos</center></h2>
-    </section>
-    </div>
-    <div class="contenedor-principal ocultar" id="VerIngles" >
+        <!-- Proyectos Destacados -->
+        <section id="proyectos" aria-labelledby="titulo-proyectos">
+            <div class="seccion-header">
+                <h2 id="titulo-proyectos" data-i18n="secProyectos">Proyectos Destacados</h2>
+                <div class="filtros no-print" role="group" aria-label="Filtrar proyectos">
+                    <button type="button" class="filtro-btn activo" data-filtro="todos" data-i18n="filTodos">Todos</button>
+                    <button type="button" class="filtro-btn" data-filtro="backend" data-i18n="filBackend">Back-End & BD</button>
+                    <button type="button" class="filtro-btn" data-filtro="saas" data-i18n="filSaas">SaaS / Web</button>
+                </div>
+            </div>
+            <div class="proyectos-grid" id="contenedorProyectos"></div>
+        </section>
 
-    <center><h1 class="titulo-dominio">PERSONAL DOMAIN</h1></center>
-   <div class="cabeceraPerfil">     
-       <div class="texto-perfil">
-        <h2> 
-        Jim Alejandro Quiñones Martinez 
-        </h2>
-       <p>
-        5th-semester Software Engineering student at the University of Cundinamarca (UDEC).
-        Developer with a strong focus on backend lifecycles and advanced database management.
-        I have implemented scalable solutions using modern cloud-based architectures (Neon, Turso) 
-        and optimized deployments on platforms like Vercel and Render. My professional goal is to specialize 
-        in large-scale data administration and optimization, ensuring information integrity and security at every stage.
-       </p>
-       </div>
-       <div class="FotoPerfil">
-        <img src="img/fotoPerfil.jpg" alt="Foto de perfil">
-       </div>
-    </div>
-    <div class="Redes">
-    <a href="tel:3209735174" class="enlace-telefono" target="_blank" title="Llamar">
-        <i class="fa-solid fa-phone"></i>
-        3209735174
-    </a>
-    
-    <a href="https://wa.me/573137738679" target="_blank" title="WhatsApp">
-        <i class="fa-brands fa-whatsapp"></i>
-        3209735174
-    </a>
+        <!-- Educación -->
+        <section id="educacion" aria-labelledby="titulo-educacion">
+            <h2 id="titulo-educacion" data-i18n="secEducacion">Educación</h2>
+            <article class="item-cv">
+                <div class="item-cabecera">
+                    <div>
+                        <h3 data-i18n="edu1Titulo">Ingeniería de Software</h3>
+                        <p class="item-subtitulo">Universidad de Cundinamarca (UDEC)</p>
+                    </div>
+                    <time class="item-fecha" data-i18n="edu1Fecha">Enero 2024 – Actualidad · 7.º semestre, en curso</time>
+                </div>
+            </article>
+            <article class="item-cv">
+                <div class="item-cabecera">
+                    <div>
+                        <h3 data-i18n="edu2Titulo">Educación Secundaria</h3>
+                        <p class="item-subtitulo" data-i18n="edu2Sub">Instituto Tecnológico de Occidente · Graduado con honores</p>
+                    </div>
+                    <time class="item-fecha" data-i18n="edu2Fecha">Enero 2018 – Noviembre 2023</time>
+                </div>
+            </article>
+        </section>
 
-    <a href="mailto:tu.correo@ejemplo.com" target="_blank" title="Correo Electrónico">
-        <i class="fa-solid fa-envelope"></i>
-        Jimq293@gmail.com
-    </a>
-    
-    <a href="https://www.instagram.com/cromatic.echo/" target="_blank" title="Instagram">
-        <i class="fa-brands fa-instagram"></i>
-        Cromatic.echo
-    </a>
-    
-    <a href="https://www.facebook.com/Cromatic.Echo/" target="_blank" title="Facebook">
-        <i class="fa-brands fa-facebook-f"></i>
-        JimQM
-    </a>
-    </div>
-    <h2>SKILLS</h2>
-   
-     <div class="habilidades">
-         
-       <ul>
+        <!-- Idiomas -->
+        <section id="idiomas" aria-labelledby="titulo-idiomas">
+            <h2 id="titulo-idiomas" data-i18n="secIdiomas">Idiomas</h2>
+            <p class="texto-cuerpo" data-i18n="textoIdiomas">
+                <strong>Español:</strong> Nativo &nbsp;|&nbsp; <strong>Inglés:</strong> B1 (Intermedio) &nbsp;|&nbsp; <strong>Japonés:</strong> A2 (Básico)
+            </p>
+        </section>
+    </main>
 
-        <!--
-        ESTE SECTOR FUE REMPLAZADO POR UN ARRAY DE JAVASCRIPT
-       <li>JavaScrip</li>
-       <li>Python</li>
-       <li>HTML</li>
-       <li>MySQL</li>
-       -->
+    <footer class="footer no-print">
+        <p>© 2026 Jim Alejandro Quiñones Martínez · <a href="https://github.com/JimQM03" target="_blank" rel="noopener noreferrer">GitHub</a> · <a href="https://www.linkedin.com/in/jim-alejandro-qui%C3%B1ones-martinez-447b5a24b/" target="_blank" rel="noopener noreferrer">LinkedIn</a></p>
+    </footer>
 
-       </ul> 
-    </div> 
-    
-    <section class="proyectosIng" id="seccionProyectosIng">
-    <h2><center>My Projects</center></h2>
-    </section>
-</div>
-    <script src="script.js">
-    </script>
+    <script src="script.js"></script>
 </body>
 </html>
