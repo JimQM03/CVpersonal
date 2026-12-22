@@ -1,259 +1,206 @@
-
-// 1. VARIABLES GLOBALES (Conexión al DOMINIO)
-
-//=====================================================================================================
-
-const seccionProyectos = document.getElementById('seccionProyectos');
-
-// Elementos necesarios para el tema oscuro/claro
-const botonTema = document.getElementById('btnTema');
-const cuerpoPagina = document.body; // Referencia directa al <body> del HTML
-
-// Array con la lista de habilidades para inyección dinámica
-// Array que contiene la lista de habilidades y las clases de Font Awesome para los íconos.
-// Ahora usamos un Array de OBJETOS para almacenar múltiples propiedades (nombre y clase de ícono)
-const habilidadesLista = [
-    { nombre: "JavaScript", 
-        
-      claseIcono: "fa-brands fa-js",// 'fa-brands fa-js' es la clase de Font Awesome para el ícono de JavaScript
-
-      color: "#f7df1e" // Amarillo JS
-    
+const datos = {
+    es: {
+        navPerfil: "Perfil",
+        navHabilidades: "Habilidades",
+        navExperiencia: "Experiencia",
+        navProyectos: "Proyectos",
+        navEducacion: "Educación",
+        btnDescargar: '<i class="fa-solid fa-file-arrow-down"></i> PDF',
+        verPdf: "CV en PDF",
+        titular: "Desarrollador Back-End Junior",
+        secPerfil: "Perfil Profesional",
+        textoPerfil:
+            "Estudiante de 7.º semestre de Ingeniería de Software con enfoque en desarrollo Back-End con Java, Python, Node.js, bases de datos SQL y despliegue de soluciones en la nube. Experiencia en el desarrollo de una plataforma SaaS para la gestión de inventario, ventas y cartera. Aprendiz constante y proactivo, con disposición para aprender nuevas tecnologías y entender el porqué de las cosas. Busco una oportunidad como trainee o desarrollador junior para seguir formándome, aportar código limpio y resolver problemas en equipo.",
+        secHabilidades: "Habilidades Técnicas y Digitales",
+        habilidades: [
+            { titulo: "Lenguajes y entornos", items: "Java, Python, Node.js, SQL, JavaScript, HTML, CSS" },
+            { titulo: "Back-End y nube", items: "Desarrollo Back-End, bases de datos SQL (MySQL, PostgreSQL, Turso/SQLite), despliegue en Vercel y Render" },
+            { titulo: "Desarrollo asistido por IA", items: "Experiencia en el entorno de desarrollo de Claude, Git y GitHub" },
+            { titulo: "Marketing digital", items: "Creación y gestión de campañas en Meta Ads, TikTok Ads y Google Ads" },
+            { titulo: "E-commerce y ventas", items: "Landing pages de venta para dropshipping en Dropi y Shein; manejo de ofertas similares" }
+        ],
+        secExperiencia: "Experiencia",
+        expCargo: "Consultor de Soluciones SaaS",
+        expFecha: "Febrero 2025 – Actualidad",
+        expLogros: [
+            "Diseñé y desarrollé de forma integral una plataforma SaaS para optimizar la operación de la empresa: inventario, histórico de ventas y cartera.",
+            "Implementé un modelo de gestión financiera orientado a ahorrar el 5% de las ganancias netas de la compañía.",
+            "Creé e integré un módulo de puntuación de proveedores para evaluar su cumplimiento y relación calidad-precio.",
+            "Brindo mantenimiento preventivo y correctivo, y acompaño estratégicamente a los propietarios para asegurar la correcta operación del sistema."
+        ],
+        refLabel: "Referencia laboral:",
+        secProyectos: "Proyectos Destacados",
+        filTodos: "Todos",
+        filBackend: "Back-End & BD",
+        filSaas: "SaaS / Web",
+        verCodigo: "Ver Proyecto",
+        secEducacion: "Educación",
+        edu1Titulo: "Ingeniería de Software",
+        edu1Fecha: "Enero 2024 – Actualidad · 7.º semestre, en curso",
+        edu2Titulo: "Educación Secundaria",
+        edu2Sub: "Instituto Tecnológico de Occidente · Graduado con honores",
+        edu2Fecha: "Enero 2018 – Noviembre 2023",
+        secIdiomas: "Idiomas",
+        textoIdiomas: "<strong>Español:</strong> Nativo &nbsp;|&nbsp; <strong>Inglés:</strong> B1 (Intermedio) &nbsp;|&nbsp; <strong>Japonés:</strong> A2 (Básico)"
     },
-    { nombre: "Python", 
-        
-      claseIcono: "fa-brands fa-python", // 'fa-brands fa-python' es la clase de Font Awesome para el ícono de Python
-
-      color: "#3776ab"
-    
-    },
-    { nombre: "HTML",
-        
-      claseIcono: "fa-brands fa-html5", // 'fa-brands fa-html5' es la clase de Font Awesome para el ícono de HTML
-
-      color: "#e34f26"
-    
-    },
-    { nombre: "MySQL", 
-        
-     claseIcono: "fa-solid fa-database", // 'fa-solid fa-database' es la clase de Font Awesome para un ícono de base de datos genérico
-
-     color: "#00758f"
-    
-    },
-    { nombre: "Github",
-
-      claseIcono: "fab fa-github", // 'fab fa-github' es la clase de Font Awesome para un ícono de base de github  
-    
-      color: "#6e5494"
-
-    },
-    { nombre: "Git",   
-
-      claseIcono: "fab fa-git",    // 'fab fa-git' es la clase de Font Awesome para un ícono de Git   
-    
-      color: "#f05032"
-
+    en: {
+        navPerfil: "Profile",
+        navHabilidades: "Skills",
+        navExperiencia: "Experience",
+        navProyectos: "Projects",
+        navEducacion: "Education",
+        btnDescargar: '<i class="fa-solid fa-file-arrow-down"></i> PDF',
+        verPdf: "PDF Resume",
+        titular: "Junior Back-End Developer",
+        secPerfil: "Professional Summary",
+        textoPerfil:
+            "7th-semester Software Engineering student focused on Back-End development with Java, Python, Node.js, SQL databases, and cloud deployment. Experienced in building a SaaS platform for inventory, sales, and accounts receivable management. Constant and proactive learner eager to pick up new technologies and understand how things work under the hood. Seeking a trainee or junior developer opportunity to keep growing, write clean code, and solve problems collaboratively.",
+        secHabilidades: "Technical & Digital Skills",
+        habilidades: [
+            { titulo: "Languages & runtimes", items: "Java, Python, Node.js, SQL, JavaScript, HTML, CSS" },
+            { titulo: "Back-End & cloud", items: "Back-End development, SQL databases (MySQL, PostgreSQL, Turso/SQLite), cloud deployment (Vercel, Render)" },
+            { titulo: "AI-assisted development", items: "Experience working in Claude's development environment, Git, and GitHub" },
+            { titulo: "Digital marketing", items: "Campaign creation and management on Meta Ads, TikTok Ads, and Google Ads" },
+            { titulo: "E-commerce & sales", items: "Sales landing pages for dropshipping on Dropi and Shein; similar offer management" }
+        ],
+        secExperiencia: "Experience",
+        expCargo: "SaaS Solutions Consultant",
+        expFecha: "February 2025 – Present",
+        expLogros: [
+            "Designed and developed an end-to-end SaaS platform to optimize company operations: inventory, sales history, and accounts receivable.",
+            "Implemented a financial management model aimed at saving 5% of the company's net profits.",
+            "Built and integrated a supplier scoring module to evaluate reliability and price-to-quality ratio.",
+            "Provide preventive and corrective maintenance along with strategic guidance to the owners to ensure smooth system operation."
+        ],
+        refLabel: "Work reference:",
+        secProyectos: "Featured Projects",
+        filTodos: "All",
+        filBackend: "Back-End & DB",
+        filSaas: "SaaS / Web",
+        verCodigo: "View Project",
+        secEducacion: "Education",
+        edu1Titulo: "Software Engineering",
+        edu1Fecha: "January 2024 – Present · 7th semester, in progress",
+        edu2Titulo: "High School Diploma",
+        edu2Sub: "Instituto Tecnológico de Occidente · Graduated with honors",
+        edu2Fecha: "January 2018 – November 2023",
+        secIdiomas: "Languages",
+        textoIdiomas: "<strong>Spanish:</strong> Native &nbsp;|&nbsp; <strong>English:</strong> B1 (Intermediate) &nbsp;|&nbsp; <strong>Japanese:</strong> A2 (Basic)"
     }
-];
+};
 
-const listaProyectos = [
+const proyectos = [
     {
-        id: "primerProyecto",
+        categoria: "backend",
         imagen: "img/GestionG.png",
-        tituloEsp: "Gestión G - Account Manager",
-        tituloIng: "G Management - Account Manager",
-        descripcionEsp: "Sistema de gestión de cuentas centrado en la seguridad. Implementé flujos de autenticación integrando Neon (PostgreSQL) y despliegue en Render, optimizando el control de versiones con Git/GitHub.",
-        descripcionIng: "Security-focused account management system. I implemented authentication flows integrating Neon (PostgreSQL) and Render deployment, optimizing version control with Git/GitHub.",
-        tools: [
-            { nombre: "GitHub", icono: "fa-brands fa-github", color: "#6e5494" },
-            { nombre: "PostgreSQL", icono: "fa-solid fa-database", color: "#336791" },
-            { nombre: "Render", icono: "fa-solid fa-cloud", color: "#46E3B7" },
-            { nombre: "Git", icono: "fa-brands fa-git-alt", color: "#f05032" }
-        ],
-        link: "https://jimqm03.github.io/GestionGVisual/" 
+        tituloEs: "GestiónG — Control Financiero",
+        tituloEn: "GestiónG — Financial Manager",
+        descEs: "Sistema web de registro de ingresos y gastos con autenticación, base de datos PostgreSQL en la nube y despliegue en Render.",
+        descEn: "Web app for income and expense tracking featuring authentication, cloud PostgreSQL database, and Render deployment.",
+        tools: ["PostgreSQL", "Render", "Python", "Git/GitHub"],
+        link: "https://jimqm03.github.io/GestionGVisual/"
     },
     {
-        id: "segundoProyecto",
+        categoria: "saas",
         imagen: "img/Ferreteria.png",
-        tituloEsp: "Inventory Web Service - Ferretería",
-        tituloIng: "Hardware Store Inventory Web Service",
-        descripcionEsp: "Servicio web con seguridad avanzada: protección contra inyecciones SQL (Turso/SQLite) y ataques XSS. Implementé cifrado Hashing para credenciales y despliegue en Vercel.",
-        descripcionIng: "Web service with advanced security: protection against SQL injections (Turso/SQLite) and XSS attacks. Implemented Hashing encryption for credentials and Vercel deployment.",
-        tools: [
-            { nombre: "Turso", icono: "fa-solid fa-bolt", color: "#4FFFB0" },
-            { nombre: "Vercel", icono: "fa-solid fa-triangle-exclamation", color: "#000000" },
-            { nombre: "Security", icono: "fa-solid fa-shield-halved", color: "#ff4d4d" },
-            { nombre: "MySQL/SQLite", icono: "fa-solid fa-server", color: "#00758f" }
-        ],
+        tituloEs: "FerreControl / Stockly — Gestión e Inventario",
+        tituloEn: "FerreControl / Stockly — Inventory SaaS",
+        descEs: "Plataforma web de inventario, precios, facturación y proveedores con protección SQLi/XSS, hashing de credenciales, Turso (SQLite) y despliegue en Vercel.",
+        descEn: "Web inventory, pricing, billing, and supplier platform with SQLi/XSS protection, credential hashing, Turso (SQLite), and Vercel deployment.",
+        tools: ["Turso / SQLite", "Vercel", "Security", "Node.js"],
         link: "https://jimqm03.github.io/StocklyVisual/"
     }
 ];
 
-//Elemento de captura del boton de traducción
-const botonIdioma = document.getElementById('btnidioma');
-const IdiomaEsp = document.getElementById('VerEspañol');
-const IdiomaIng = document.getElementById('VerIngles');
+let idiomaActual = "es";
+let filtroActual = "todos";
 
-//=====================================================================================================
+function renderContenido() {
+    const t = datos[idiomaActual];
+    document.documentElement.lang = idiomaActual;
 
-
-// 2. FUNCIONES 
-
-
-//=====================================================================================================
-/**
- * Función que alterna la clase 'tema-oscuro' en el body.
- * Maneja toda la lógica del modo oscuro.
- */
-function alternarTema() {
-    // Usamos .classList.toggle para agregar o quitar la clase 'tema-oscuro'
-    cuerpoPagina.classList.toggle('tema-oscuro');
-    console.log('Se presionó el botón de tema y se alternó la clase "tema-oscuro".');
-}
-
-/**
- * Función que inserta dinámicamente los elementos <li> de la lista de habilidades
- * con su respectivo ícono de Font Awesome, usando el Array de Objetos.
- */
-function insertarHabilidades() {
-    // Obtener TODAS las listas <ul> dentro de cualquier elemento con clase .habilidades
-    // Esto encontrará la <ul> en VerEspañol y la <ul> en VerIngles.
-    const todasLasListas = document.querySelectorAll('.habilidades ul'); 
-    // Iterar sobre cada lista encontrada (Español e Inglés)
-    todasLasListas.forEach(lista => {
-        // Recorremos el Array de OBJETOS de habilidades
-        habilidadesLista.forEach(function(habilidad) { 
-            // Crear los elementos (<li> y <i>)
-            const itemLista = document.createElement('li'); 
-            const icono = document.createElement('i');
-            //  Asignar la clase de Font Awesome y el nombre
-            icono.className = habilidad.claseIcono; // Ejemplo: "fa-brands fa-js"
-            itemLista.style.setProperty('--color-hover', habilidad.color);
-            // Insertar el ícono dentro del <li>
-            itemLista.appendChild(icono);
-            //Adjuntar el <li> a la LISTA ACTUAL (tanto la de español como la de inglés)
-            lista.appendChild(itemLista); 
-        });
+    document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.getAttribute("data-i18n");
+        if (t[key]) el.innerHTML = t[key];
     });
+
+    const habEl = document.getElementById("contenedorHabilidades");
+    habEl.innerHTML = t.habilidades
+        .map((g) => `<div class="hab-grupo"><h3>${g.titulo}</h3><p>${g.items}</p></div>`)
+        .join("");
+
+    const expEl = document.getElementById("listaExp");
+    expEl.innerHTML = t.expLogros.map((item) => `<li>${item}</li>`).join("");
+
+    renderProyectos();
 }
 
+function renderProyectos() {
+    const t = datos[idiomaActual];
+    const cont = document.getElementById("contenedorProyectos");
+    const filtrados =
+        filtroActual === "todos"
+            ? proyectos
+            : proyectos.filter((p) => p.categoria === filtroActual);
 
-//FUNCION DE ALTERNAR IDIOMA
+    cont.innerHTML = filtrados
+        .map(
+            (p) => `
+        <article class="proyecto-card">
+            <div class="proyecto-img-wrap">
+                <img src="${p.imagen}" alt="${idiomaActual === "es" ? p.tituloEs : p.tituloEn}" loading="lazy">
+            </div>
+            <div class="proyecto-body">
+                <h3>${idiomaActual === "es" ? p.tituloEs : p.tituloEn}</h3>
+                <p>${idiomaActual === "es" ? p.descEs : p.descEn}</p>
+                <div class="proyecto-tools">
+                    ${p.tools.map((tool) => `<span class="tool-badge">${tool}</span>`).join("")}
+                </div>
+                <a href="${p.link}" target="_blank" rel="noopener noreferrer" class="btn-proyecto">
+                    <i class="fa-brands fa-github"></i> ${t.verCodigo}
+                </a>
+            </div>
+        </article>`
+        )
+        .join("");
+}
 
-function alternarIdioma() {
-    // Estas líneas deberían ser suficientes:
-    IdiomaEsp.classList.toggle('ocultar'); 
-    IdiomaIng.classList.toggle('ocultar'); 
+// Toggle de idioma
+document.getElementById("btnIdioma").addEventListener("click", () => {
+    idiomaActual = idiomaActual === "es" ? "en" : "es";
+    document.getElementById("labelIdioma").textContent = idiomaActual === "es" ? "EN" : "ES";
+    renderContenido();
+});
 
-    // Lógica para cambiar el texto del botón
-    if (!IdiomaEsp.classList.contains('ocultar')) { 
-        botonIdioma.textContent = "Switch to English";
+// Toggle de tema con persistencia
+const temaGuardado = localStorage.getItem("tema");
+if (temaGuardado === "dark") {
+    document.documentElement.setAttribute("data-theme", "dark");
+    document.getElementById("iconTema").className = "fa-solid fa-sun";
+}
+
+document.getElementById("btnTema").addEventListener("click", () => {
+    const esOscuro = document.documentElement.getAttribute("data-theme") === "dark";
+    if (esOscuro) {
+        document.documentElement.removeAttribute("data-theme");
+        localStorage.setItem("tema", "light");
+        document.getElementById("iconTema").className = "fa-solid fa-moon";
     } else {
-        botonIdioma.textContent = "Cambiar a Español";
+        document.documentElement.setAttribute("data-theme", "dark");
+        localStorage.setItem("tema", "dark");
+        document.getElementById("iconTema").className = "fa-solid fa-sun";
     }
-}
+});
 
-//=====================================================================================================
-
-
-// 3. EVENT LISTENERS
-
-
-//=====================================================================================================
-
-// Ejecuta la función principal para cargar las habilidades al inicio
-insertarHabilidades();
-
-// Asigna la función de alternar tema al botón
-botonTema.addEventListener('click', alternarTema);
-
-//asignamos funcion de cambiar idioma
-botonIdioma.addEventListener('click', alternarIdioma);
-
-//==================================================================================================
-// 4. FUNCIONES DE PROYECTOS (VERSIÓN FINAL CORREGIDA)
-//==================================================================================================
-
-function insertarProyectos() {
-    const contenedorEsp = document.getElementById('seccionProyectos');
-    const contenedorIng = document.getElementById('seccionProyectosIng');
-    
-    // Limpiamos los contenedores pero mantenemos los títulos
-    contenedorEsp.innerHTML = '<h2><center>Mis Proyectos</center></h2>';
-    contenedorIng.innerHTML = '<h2><center>My Projects</center></h2>';
-
-    listaProyectos.forEach(proy => {
-        // Verificamos que el enlace sea absoluto
-        let enlaceFinal = proy.link;
-        if (!enlaceFinal.startsWith('http')) {
-            console.warn('Enlace no es absoluto, corrigiendo:', enlaceFinal);
-            enlaceFinal = 'https://' + enlaceFinal.replace(/^\/\//, '');
-        }
-        console.log('Usando enlace:', enlaceFinal);
-
-        // Crear tarjeta para español
-        const cardEsp = document.createElement('div');
-        cardEsp.className = "proyecto-card";
-        
-        // Estructura base
-        cardEsp.innerHTML = `
-            <div class="proyecto-img-container">
-                <img src="${proy.imagen}" alt="${proy.tituloEsp}" class="proyecto-img">
-            </div>
-            <h3>${proy.tituloEsp}</h3>
-            <p>${proy.descripcionEsp}</p>
-            <div class="proyecto-tools"></div>
-        `;
-        
-        // Crear tarjeta para inglés
-        const cardIng = document.createElement('div');
-        cardIng.className = "proyecto-card";
-        cardIng.innerHTML = `
-            <div class="proyecto-img-container">
-                <img src="${proy.imagen}" alt="${proy.tituloIng}" class="proyecto-img">
-            </div>
-            <h3>${proy.tituloIng}</h3>
-            <p>${proy.descripcionIng}</p>
-            <div class="proyecto-tools"></div>
-        `;
-
-        // Insertar las herramientas en ambas tarjetas
-        [cardEsp, cardIng].forEach(card => {
-            const toolsDiv = card.querySelector('.proyecto-tools');
-            proy.tools.forEach(tool => {
-                const span = document.createElement('span');
-                span.className = "tool-badge";
-                span.style.setProperty('--color-tool', tool.color);
-                span.innerHTML = `<i class="${tool.icono}"></i> ${tool.nombre}`;
-                toolsDiv.appendChild(span);
-            });
-        });
-
-        // Crear y agregar los botones (esta es la parte clave)
-        const btnEsp = document.createElement('a');
-        btnEsp.href = enlaceFinal;
-        btnEsp.target = "_blank";
-        btnEsp.rel = "noopener noreferrer";
-        btnEsp.className = "btn-proyecto";
-        btnEsp.innerHTML = '<i class="fa-brands fa-github"></i> Ver Código';
-        cardEsp.appendChild(btnEsp);
-
-        const btnIng = document.createElement('a');
-        btnIng.href = enlaceFinal;
-        btnIng.target = "_blank";
-        btnIng.rel = "noopener noreferrer";
-        btnIng.className = "btn-proyecto";
-        btnIng.innerHTML = '<i class="fa-brands fa-github"></i> View Code';
-        cardIng.appendChild(btnIng);
-
-        // Agregar las tarjetas a sus respectivos contenedores
-        contenedorEsp.appendChild(cardEsp);
-        contenedorIng.appendChild(cardIng);
+// Filtros de proyectos
+document.querySelectorAll(".filtro-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+        document.querySelectorAll(".filtro-btn").forEach((b) => b.classList.remove("activo"));
+        btn.classList.add("activo");
+        filtroActual = btn.getAttribute("data-filtro");
+        renderProyectos();
     });
-    
-    console.log('Proyectos insertados correctamente con enlaces:', 
-                listaProyectos.map(p => p.link));
-}
+});
 
-insertarProyectos();
+// Render inicial
+renderContenido();
