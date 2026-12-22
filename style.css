@@ -1,656 +1,514 @@
+:root {
+    --navy: #16324F;
+    --teal: #1F7A75;
+    --ink: #1E2A35;
+    --muted: #526374;
+    --bg: #F3F6F8;
+    --surface: #FFFFFF;
+    --border: #D8E0E6;
+    --badge-bg: #EAF2F4;
+    --shadow: 0 4px 18px rgba(22, 50, 79, 0.06);
+}
 
+[data-theme="dark"] {
+    --navy: #E6EEF5;
+    --teal: #4FB8B2;
+    --ink: #D8E2EB;
+    --muted: #9BAEC0;
+    --bg: #111922;
+    --surface: #1A2430;
+    --border: #2C3A4A;
+    --badge-bg: #223242;
+    --shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
+}
 
-/*SECTOR GEENRAL DE LA PAGINA*/
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
 
-/*-----------------------------------------------------------------------------------------------------------------*/
+body {
+    font-family: "Inter", system-ui, -apple-system, sans-serif;
+    background-color: var(--bg);
+    color: var(--ink);
+    line-height: 1.55;
+    transition: background-color 0.25s ease, color 0.25s ease;
+}
 
-.contenedor-principal{
-    max-width: 800px;
-    /* Define el ancho máximo que puede ocupar el contenido */
+/* Barra superior */
+.topbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background-color: var(--surface);
+    border-bottom: 1px solid var(--border);
+}
+
+.topbar-inner {
+    max-width: 900px;
     margin: 0 auto;
-    /* Centra el contenedor horizontalmente en la página (0 arriba/abajo, auto izquierda/derecha) */
-    padding: 30px;
-    /* Espacio interno alrededor del contenido */
-    background-color: white; /* Color de fondo inicial  */
-}
-
-
-.contenedor-principal{
-    max-width: 800px;
-    /* Define el ancho máximo que puede ocupar el contenido */
-    margin: 0 auto;
-    /* Centra el contenedor horizontalmente en la página */
-    padding: 30px;
-    /* Espacio interno alrededor del contenido */
-    /* Reemplazo: antes era background-color: white; */
-    background-color: var(--fondo-contenedor); /* Usa la variable de tema para el fondo de la caja */
-}
-/*-----------------------------------------------------------------------------------------------------------------*/
-
-
-
-/*SECTOR DE BODY DEL HTML*/
-
-
-
-/*-----------------------------------------------------------------------------------------------------------------*/
-body{
-
-    /* Definimos las variables de color (Propiedades personalizadas) */
-
-    --fondo-principal: #EAF4F4; 
-    /* Menta Suave */
-    --fondo-contenedor: white;
-     /* Fondo de la caja central */
-    --color-texto: #3C5B6F;    
-    /* Azul Marino Oscuro */
-    --fondo-caja: #D8E2E8;
-    /* Azul Pálido para cajas secundarias (Habilidades) */
-
-
-
-    /* APLICAMOS LAS PROPIEDADES GLOBALES AL BODY*/
-    
-    background-color: var(--fondo-principal);
-    /* Establece el color de fondo principal para toda la página */
-    color: var(--color-texto);
-    /* Define el color de texto por defecto para todo el contenido */
-    font-family: 'Montserrat', sans-serif;
-    /* Aplica la fuente 'Montserrat' a todo el texto de la página */
-    
-}
-
-.titulo-dominio {
-  /* Establece un espacio de 25 píxeles por debajo del título */
-  margin-bottom: 70px; 
-}
-
-/*-------------------------------------------------------------------------*/
-
-
- /*SECTOR DE PERFIL*/
-
-
-/*-------------------------------------------------------------------------*/
-/* Contenedor principal: Ya lo tienes, pero confirmamos que NO tenga width ni flex-wrap */
-.cabeceraPerfil {
-    display: flex;
-    flex-direction: column; /* Apila Foto y Texto uno sobre otro */
-    align-items: center;    /* Centra ambos elementos horizontalmente */
-    text-align: center;     /* Centra los títulos internos */
-    gap: 25px;
-    border-bottom: 2px solid var(--fondo-caja);
-    padding-bottom: 40px;
-    margin-bottom: 30px;
-}
-
-/* El texto usa 3/4 partes del espacio */
-.FotoPerfil {
-    order: 1; /* La foto sube al primer lugar */
-    width: 200px;
-    height: 200px;
-    border-radius: 50%;
-    overflow: hidden;
-    border: 5px solid var(--color-texto); /* Usa el color de tu tema para el borde */
-    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
-}
-
-.texto-perfil {
-    order: 2; /* El texto baja al segundo lugar */
-    flex: none; /* Quitamos el flex: 3 para que no intente estirarse a los lados */
-    width: 100%;
-}
-/* 1. Contenedor padre: Define el tamaño fijo y la forma */
-.FotoPerfil {
-    order: 1; /* La foto sube al primer lugar */
-    width: 200px;
-    height: 200px;
-    border-radius: 50%;
-    overflow: hidden;
-    border: 5px solid var(--color-texto); /* Usa el color de tu tema para el borde */
-    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
-}
-
-/* 2. Imagen interna: La hace encajar perfectamente en ese círculo */
-.FotoPerfil img {
-    width: 100%;        /* Ocupa el 100% del ancho del contenedor */
-    height: 100%;       /* Ocupa el 100% del alto del contenedor */
-    object-fit: cover;  /* Mantiene la proporción y cubre el espacio, evitando que se estire. */
-    border-radius: 50%; /* Asegura que la imagen sea circular, igual que el contenedor. */
-}
-
-/*-------------------------------------------------------------------------*/
-
-
- /*SECTOR DE CONTACTOS*/
-
-
-/*-------------------------------------------------------------------------*/
-.Redes {
-    display: flex; 
-    /* Activa Flexbox para organizar los enlaces */
-    justify-content: center; 
-    /* Centra los enlaces horizontalmente */
-    flex-direction: column; 
-    /* Apila todos los enlaces verticalmente (Phone, WhatsApp, Insta...) */
-    
-    padding: 10px 0; 
-    /* Espacio vertical para el bloque de redes */
-    background-color: rgba(216, 226, 232, 0.3); /* Un azul muy suave y transparente */
-    padding: 20px;
-    border-radius: 12px;
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start; /* Alinea a la izquierda para un look más moderno */
-    gap: 15px;
-}
-.Redes i{
-    display: flex; 
-    padding: 10px 0;
-     /* Espacio arriba y abajo para separar los íconos */
-}
-.Redes a {
-    /* PROPIEDADES AÑADIDAS PARA ALINEAR EL ÍCONO Y EL TEXTO: */
-    display: flex; 
-    flex-direction: row; 
-    align-items: center; 
-
-    /* Usamos 'color-texto' para que cambie en modo oscuro/claro */
-    color: var(--color-texto); 
-    font-size: 24px;
-    gap: 15px; 
-    /* Este GAP ahora controla la separación entre el ícono y el texto */
-    
-    transition: color 0.3s ease; 
-    text-decoration: none; 
-
-    transition: color 0.3s ease, text-shadow 0.3s ease; 
-    text-decoration: none;
-    color: var(--color-texto); /* Color inicial basado en el tema */
-}
-/* Efecto al pasar el ratón */
-
-/* Regla específica para el teléfono (que hicimos en el paso anterior) */
-.Redes .enlace-telefono {
-    display: flex; /* Activa Flexbox en este enlace */
-    flex-direction: row; /* Fuerza a que el ícono y el número vayan en fila (horizontal) */
-    gap: 10px; /* Separación entre ícono y número */
-    align-items: center; /* Alinea el ícono y el número verticalmente al centro */
-}
-
-/* Colores específicos al pasar el mouse (Hover) */
-
-/* Teléfono - Un tono verde azulado oscuro */
-.Redes a[title="Llamar"]:hover {
-    color: #2c3e50;
-    text-shadow: 0px 0px 8px rgba(44, 62, 80, 0.2);
-}
-
-/* WhatsApp - El verde oficial */
-.Redes a[title="WhatsApp"]:hover {
-    color: #25D366;
-}
-
-/* Correo - Un rojo/naranja profesional */
-.Redes a[title="Correo Electrónico"]:hover {
-    color: #EA4335;
-}
-
-/* Instagram - Un tono magenta/morado */
-.Redes a[title="Instagram"]:hover {
-    color: #E1306C;
-}
-
-/* Facebook - El azul oficial */
-.Redes a[title="Facebook"]:hover {
-    color: #1877F2;
-}
-
-.Redes a i {
-    transition: transform 0.3s ease;
-}
-
-.Redes a:hover i {
-    /* El ícono se hace apenas un 10% más grande sin mover el texto */
-    transform: scale(1.1); 
-}
-
-/*-------------------------------------------------------------------------*/
-
-/*SECTOR DE HABILIDADES*/
-
-/*-------------------------------------------------------------------------*/
-
-.habilidades{
-    background-color: #e4e1e1;
-    /*Color de fondo de la caja. */
-    padding: 20px;
-    /*Espacio interno entre el borde y el contenido (los lenguajes). */
-    border: 1px solid #333;
-    /*Línea alrededor de la caja. */
-    display: flex;
-    /*Convierte al contenedor en un contenedor flexible. Esto hace 
-    que los elementos internos  intenten alinearse horizontalmente. */
-    flex-wrap: wrap;
-    /*Permite que los elementos internos salten a una nueva
-    línea si no caben en el ancho de la pantalla. */
-}
-.habilidades li{
-    --fondo-lenguajes: #D8E2E8;
-    background-color: var(--fondo-lenguajes);
-    /* Fondo para que se vea como una tarjeta separada */
-    list-style-type: none; 
-    /* Quita las viñetas por defecto */
-    padding: 10px 15px; 
-    /* Espacio interno entre el texto y el borde de la tarjeta */
-    margin: 10px; 
-    /* Espacio EXTERNO para separar esta tarjeta de la siguiente */
-    border-radius: 5px;
-    /* Redondeo de las esquinas */
-    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); /* Movimiento suave */
-    cursor: default;
-    position: relative;
+    padding: 0.7rem 1.25rem;
     display: flex;
     align-items: center;
-    justify-content: center;
-    background-color: var(--fondo-lenguajes);
-    border: 1px solid transparent; /* Para evitar saltos al aparecer el borde */
-}
-.habilidades ul {
-    display: flex; 
-    /* Hacemos que los LI se organicen horizontalmente */
-    list-style-type: none; 
-    padding: 0; 
-    margin: 0; 
-    /* Eliminamos estilos que intervienen*/
+    justify-content: space-between;
+    gap: 1rem;
 }
 
-.habilidades{
-    /* REVISIÓN PARA VARIABLES: Sobreescribe el background-color */
-    /* Reemplazo: antes era background-color: #e4e1e1; */
-    background-color: var(--fondo-caja); 
-    /*Color de fondo de la caja, usando la variable de tema. */
-    padding: 20px;
+.brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-weight: 700;
+    color: var(--navy);
+    text-decoration: none;
+    font-size: 0.98rem;
 }
 
-
-.habilidades li i{
-    font-size: 34px;
-    transition: color 0.3s ease;
-    font-size: 34px;
-    color: var(--color-texto);
+.brand-logo {
+    width: 24px;
+    height: 24px;
+    object-fit: contain;
 }
 
-.habilidades li:hover {
-    transform: translateY(-10px) scale(1.1); /* Sobresale hacia arriba */
-    background-color: var(--fondo-contenedor); /* Cambia ligeramente el fondo */
-    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15); /* Sombra de elevación */
-    border-color: var(--color-hover); /* El borde toma el color de la tecnología */
+.nav-links {
+    display: flex;
+    gap: 1rem;
 }
 
-.habilidades li:hover i {
-    color: var(--color-hover); /* Usa la variable que definimos en JS */
-}
-/*-----------------------------------------------------------------------------------------------------------------*/
-
-
-/*SECCION DE PROYECTOS*/
-
-
-/*-----------------------------------------------------------------------------------------------------------------*/
-
-.proyectos ul{
-    flex-direction: column;
-    /* Fuerza a los ítems de la lista de proyectos a apilarse verticalmente */
-    list-style-type: disc; 
-    /* Restaura las viñetas por defecto (puntos) para los proyectos */
-    margin-top: 15px;
+.nav-links a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 500;
 }
 
-/* Contenedor de la tarjeta de proyecto */
+.nav-links a:hover,
+.nav-links a:focus-visible {
+    color: var(--teal);
+}
+
+.nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.btn-icon {
+    background: var(--badge-bg);
+    color: var(--navy);
+    border: 1px solid var(--border);
+    padding: 0.4rem 0.65rem;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+}
+
+.btn-icon:hover {
+    border-color: var(--teal);
+    color: var(--teal);
+}
+
+.btn-primary-sm {
+    background-color: var(--teal);
+    color: #FFFFFF;
+    text-decoration: none;
+    padding: 0.42rem 0.75rem;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+}
+
+.btn-primary-sm:hover {
+    opacity: 0.92;
+}
+
+/* Contenedor principal (una sola columna, lectura cómoda) */
+.contenedor-principal {
+    max-width: 900px;
+    margin: 2rem auto;
+    padding: 2.5rem clamp(1.25rem, 4vw, 3rem);
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+}
+
+/* Encabezado / Hero */
+.cabecera-perfil {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding-bottom: 1.75rem;
+    border-bottom: 2px solid var(--border);
+    margin-bottom: 1.75rem;
+}
+
+.cabecera-info h1 {
+    font-size: clamp(1.65rem, 4vw, 2.25rem);
+    color: var(--navy);
+    line-height: 1.2;
+    margin-bottom: 0.35rem;
+}
+
+.titular {
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--teal);
+    margin-bottom: 0.75rem;
+}
+
+.meta-contacto {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1rem;
+    font-size: 0.9rem;
+    color: var(--muted);
+    margin-bottom: 0.9rem;
+}
+
+.meta-contacto a {
+    color: var(--ink);
+    text-decoration: none;
+}
+
+.meta-contacto a:hover {
+    color: var(--teal);
+    text-decoration: underline;
+}
+
+.enlaces-sociales {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.enlaces-sociales a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.35rem 0.75rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--navy);
+    background-color: var(--badge-bg);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    text-decoration: none;
+}
+
+.enlaces-sociales a:hover {
+    border-color: var(--teal);
+    color: var(--teal);
+}
+
+.foto-perfil {
+    flex-shrink: 0;
+    width: 118px;
+    height: 118px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 3px solid var(--teal);
+}
+
+.foto-perfil img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 20%;
+}
+
+/* Secciones */
+section {
+    margin-bottom: 2rem;
+    scroll-margin-top: 72px;
+}
+
+h2 {
+    font-size: 1.15rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--navy);
+    border-bottom: 2px solid var(--border);
+    padding-bottom: 0.35rem;
+    margin-bottom: 1rem;
+}
+
+.texto-cuerpo {
+    color: var(--ink);
+    max-width: 72ch;
+}
+
+/* Habilidades */
+.habilidades-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 0.9rem;
+}
+
+.hab-grupo {
+    background-color: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 0.9rem 1rem;
+}
+
+.hab-grupo h3 {
+    font-size: 0.9rem;
+    color: var(--teal);
+    margin-bottom: 0.35rem;
+}
+
+.hab-grupo p {
+    font-size: 0.9rem;
+    color: var(--ink);
+}
+
+/* Experiencia y Educación */
+.item-cv {
+    margin-bottom: 1.1rem;
+}
+
+.item-cabecera {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-bottom: 0.45rem;
+}
+
+.item-cabecera h3 {
+    font-size: 1.05rem;
+    color: var(--navy);
+}
+
+.item-subtitulo {
+    font-size: 0.92rem;
+    font-weight: 500;
+    color: var(--muted);
+}
+
+.item-fecha {
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--teal);
+    white-space: nowrap;
+}
+
+.lista-impacto {
+    padding-left: 1.25rem;
+    margin-bottom: 0.5rem;
+}
+
+.lista-impacto li {
+    margin-bottom: 0.35rem;
+    font-size: 0.95rem;
+}
+
+.referencia-laboral {
+    font-size: 0.88rem;
+    color: var(--muted);
+}
+
+/* Proyectos */
+.seccion-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    border-bottom: 2px solid var(--border);
+    padding-bottom: 0.35rem;
+    margin-bottom: 1rem;
+}
+
+.seccion-header h2 {
+    border-bottom: none;
+    padding-bottom: 0;
+    margin-bottom: 0;
+}
+
+.filtros {
+    display: flex;
+    gap: 0.4rem;
+    flex-wrap: wrap;
+}
+
+.filtro-btn {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--muted);
+    padding: 0.25rem 0.65rem;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.filtro-btn.activo,
+.filtro-btn:hover {
+    background-color: var(--teal);
+    border-color: var(--teal);
+    color: #FFFFFF;
+}
+
+.proyectos-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.25rem;
+}
+
 .proyecto-card {
     display: flex;
-    flex-direction: column; /* Alinea los elementos uno debajo del otro */
-    background-color: var(--fondo-contenedor);
-    border: 1px solid var(--fondo-caja);
-    padding: 20px;
-    border-radius: 15px;
-    margin-bottom: 30px;
-    /* Eliminamos cualquier alineación centrada que fuerce el contenido al medio */
-    align-items: stretch; 
-    text-align: left; /* Asegura que el texto empiece a la izquierda */
+    flex-direction: column;
+    background-color: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
 }
 
-.proyecto-card:hover {
-    transform: scale(1.02);
+.proyecto-img-wrap {
+    height: 175px;
+    overflow: hidden;
+    border-bottom: 1px solid var(--border);
 }
 
-/* Contenedor de las herramientas */
+.proyecto-img-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top;
+}
+
+.proyecto-body {
+    padding: 1rem 1.1rem;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.proyecto-body h3 {
+    font-size: 1rem;
+    color: var(--navy);
+    margin-bottom: 0.4rem;
+}
+
+.proyecto-body p {
+    font-size: 0.9rem;
+    color: var(--ink);
+    margin-bottom: 0.85rem;
+    flex: 1;
+}
+
 .proyecto-tools {
     display: flex;
     flex-wrap: wrap;
-    gap: 10px;
-    margin: 20px 0;
+    gap: 0.4rem;
+    margin-bottom: 0.9rem;
 }
 
-/* Las insignias (Badges) */
 .tool-badge {
-    background-color: var(--fondo-caja);
-    padding: 6px 12px;
-    border-radius: 20px;
-    font-size: 0.85em;
-    font-weight: bold;
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    transition: all 0.3s ease;
-    border: 1px solid transparent;
+    font-size: 0.78rem;
+    font-weight: 600;
+    padding: 0.2rem 0.55rem;
+    border-radius: 999px;
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--navy);
 }
 
-.tool-badge:hover {
-    background-color: white;
-    color: var(--color-tool);
-    border-color: var(--color-tool);
-    box-shadow: 0 2px 8px var(--color-tool);
-}
-
-/* Botón de ver código */
 .btn-proyecto {
     display: inline-flex;
     align-items: center;
-    gap: 8px;
-    padding: 10px 20px;
-    background-color: #3C5B6F;
-    color: white !important;
-    border-radius: 8px;
+    justify-content: center;
+    gap: 0.4rem;
+    padding: 0.48rem 0.9rem;
+    background-color: var(--navy);
+    color: var(--surface);
+    border-radius: 6px;
     text-decoration: none;
-    font-size: 0.9em;
+    font-size: 0.85rem;
+    font-weight: 600;
 }
 
-/*-----------------------*/
-/*Imagen de proyectos*/
-/*-----------------------*/
-
-.proyecto-img-container {
-    width: 100%;
-    height: 250px; /* Puedes bajarlo a 200px si es muy grande */
-    overflow: hidden;
-    border-radius: 10px;
-    margin-bottom: 20px; /* Espacio crítico para que el título no se pegue */
-    order: -1; /* Esto asegura que la imagen sea lo PRIMERO arriba */
+[data-theme="dark"] .btn-proyecto {
+    background-color: var(--teal);
+    color: #0D141C;
 }
 
-.proyecto-img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover; /* Mantiene la proporción sin estirar */
-    object-position: top; /* Si la imagen es alta, muestra la parte de arriba (donde suele estar el logo/nav del proyecto) */
+.btn-proyecto:hover {
+    opacity: 0.9;
 }
 
-.proyecto-card:hover .proyecto-img {
-    transform: scale(1.08); /* Efecto de zoom suave */
+.footer {
+    text-align: center;
+    padding: 0 1rem 2rem;
+    font-size: 0.85rem;
+    color: var(--muted);
 }
 
-.proyecto-card h3 {
-    margin: 10px 0; /* 10px arriba y abajo */
-    font-size: 1.5rem;
-    color: var(--color-texto);
-    display: block; /* Ocupa su propia línea */
+.footer a {
+    color: var(--teal);
+    text-decoration: none;
 }
 
+/* Responsive */
+@media (max-width: 720px) {
+    .nav-links {
+        display: none;
+    }
 
-/*-----------------------------------------------------------------------------------------------------------------*/
-
-
-/*TIPOGRAFIAS Y TITULOS*/
-
-
-/*-----------------------------------------------------------------------------------------------------------------*/
-h1 {
-    font-size: 1.5em; /* Reducimos el tamaño para que quepa en el 75% del ancho */
-    margin-bottom: 70px;
-}
-
-h2{
-    font-weight: 700;
-    /* Hace que el texto sea negrita (valor 700) */
-    margin-top: 40px;
-    /* Espacio grande arriba del título para separar secciones */
-    margin-bottom: 10px;
-    /* Espacio debajo del título */
-}
-
-h3{
-    font-weight: 700;
-    /* Agrega negrita a los subtítulos */
-    margin-top: 25px;
-    /* Genera un espacio arriba para dividirlo de la sección anterior */
-    margin-bottom: 5px;
-    /* Agrega un espacio pequeño para dividirlo de la descripción siguiente */
-}
-
-p{
-    margin-bottom: 20px;
-    /* Espacio debajo de los párrafos para separarlos */
-}
-
-/*-----------------------------------------------------------------------------------------------------------------*/
-
-
-
-
-/*LISTAS GLOBALES Y SEPARADORES*/
-
-
-/*-----------------------------------------------------------------------------------------------------------------*/
-ul{
-    display: flex;
-    /* Convierte la lista en un contenedor flexible para organizar los items */
-    list-style-type: none;
-    /* Elimina las viñetas por defecto de las listas */
-    padding: 0;
-    margin-bottom: 30px;
-    border-bottom: 1px solid #ccc;
-    /* Agrega una línea gris claro que divide las secciones */
-    padding-bottom: 15px;
-    /* Agrega un espacio para que la línea no se pegue al texto superior */
-}
-
-ul li{
-    margin-right: 20px;
-    /* Añade un espacio a la derecha de cada atributo o item de la lista */
-}
-
-/*-----------------------------------------------------------------------------------------------------------------*/
-
-
-
-/*BOTONES Y UTILIDAD*/
-
-
-/*-----------------------------------------------------------------------------------------------------------------*/
-
-.ocultar {
-    display: none; 
-    /* Clase de utilidad: Oculta el elemento y no ocupa espacio en el layout */
-}
-
-#btnTema{
-    background-color: #3C5B6F; /* Azul Marino Oscuro */
-    color: white; 
-    padding: 8px 12px;
-    border: none;
-    border-radius: 5px;
-    cursor: pointer;
-    /* Cambia el cursor para indicar que es clickeable */
-    transition: background-color 0.3s ease;
-    /* Transición suave para el cambio de color (e.g., al hacer hover) */
-
-    /* fijar posición en la ventana */
-    position: fixed;
-     /* Mantiene el botón fijo aunque el usuario haga scroll */
-    bottom: 20px; 
-    /* Distancia desde el borde superior de la ventana */
-    right: 20px;
-     /* Distancia desde el borde derecho de la ventana */
-    z-index: 100;
-     /* Asegura que el botón se muestre por encima de otros elementos */
-
-     /*añadimos una trancicion*/
-     transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
-
-    background: linear-gradient(135deg, #3C5B6F 0%, #1a2a33 100%);
-}
-
-#btnidioma{
-    background-color: #3C5B6F; /* Azul Marino Oscuro */
-    color: white; 
-    padding: 8px 12px;
-    border: none;
-    border-radius: 5px;
-    cursor: pointer;
-    /* Cambia el cursor para indicar que es clickeable */
-    transition: background-color 0.3s ease;
-    /* Transición suave para el cambio de color (e.g., al hacer hover) */
-     /* fijar posición en la ventana */
-    position: fixed;
-     /* Mantiene el botón fijo aunque el usuario haga scroll */
-    bottom: 60px; 
-    /* Distancia desde el borde superior de la ventana */
-    right: 20px;
-     /* Distancia desde el borde derecho de la ventana */
-    z-index: 100;
-     /* Asegura que el botón se muestre por encima de otros elementos */
-     /*añadimos una trancicion*/
-     transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
-    background: linear-gradient(135deg, #4a90e2 0%, #357abd 100%);
-
-}
-
-/*Obtener cambio en el mouse*/
-
-#btnTema:hover, #btnidioma:hover {
-    transform: translateY(-3px); /* El botón sube ligeramente */
-    box-shadow: 0 6px 12px rgba(0,0,0,0.2);
-    filter: brightness(1.2); /* Se aclara un poco */
-}
-
-/* Efecto al hacer clic */
-#btnTema:active, #btnidioma:active {
-    transform: translateY(0); /* Vuelve a su posición original */
-    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
-}
-
-/* Hace que el ícono de la paleta gire cuando pasas el mouse */
-#btnTema:hover i {
-    transform: rotate(20deg);
-}
-
-/* Hace que el ícono de idioma crezca */
-#btnidioma:hover i {
-    transform: scale(1.2);
-}
-/*-----------------------------------------------------------------------------------------------------------------*/
-
-
-
-/*TEMA OSCURO*/
-
-
-/*-----------------------------------------------------------------------------------------------------------------*/
-.tema-oscuro {
-    /* Redefinimos las variables para el modo oscuro */
-    --fondo-principal: #21252c; 
-     /* Fondo de la página (Negro) */
-    --fondo-contenedor: #243651;
-     /* Caja principal gris oscuro */
-    --color-texto: white; 
-    /* Texto blanco para contraste */
-    --fondo-caja: #3D5270; 
-    /* Fondo de cajas secundarias (Habilidades) */
-    --fondo-lenguajes: #21252c;
-     /* Fondo para las etiquetas de habilidades */
-}
-
-.tema-oscuro .contenedor-principal {
-    /* Agrega una sombra sutil para el modo oscuro */
-    box-shadow: 0 0 10px rgba(180, 200, 220, 0.1); 
-}
-
-.tema-oscuro .habilidades li {
-    background-color: var(--fondo-lenguajes); 
-    /* Aplica el fondo de habilidad del tema oscuro */
-    color: var(--color-texto);
-     /* Usa el color de texto del tema oscuro */
-}
-/*-----------------------------------------------------------------------------------------------------------------*/
-
-
-
-
-/* MEDIA QYERIES: Diseño en diferentes dispositivos*/
-
-
-/*------------------------------------------------------------------------------------------------------------------*/
-
-/* 1. Teléfonos y Tabletas Pequeñas (Ancho máximo de 600px) */
-@media (max-width: 600px) {
-    
-    /* 1.1. Ajuste del Contenedor Principal */
     .contenedor-principal {
-        /* Reduce el padding para usar mejor el espacio en pantallas pequeñas */
-        padding: 20px 10px; 
+        margin: 0.75rem;
+        padding: 1.5rem 1.15rem;
     }
 
-    /* 1.2. Perfil (Foto y Descripción) */
-    .cabeceraPerfil {
-        /* * Cambia de disposición horizontal (row) a vertical (column)
-         * para que la foto se apile sobre el texto en el móvil.
-         */
-        flex-direction: column;
-        align-items: center; /* Centra la foto y el texto principal */
-        gap: 20px; /* Reduce el espacio entre la foto y el texto */
+    .cabecera-perfil {
+        flex-direction: column-reverse;
+        align-items: flex-start;
     }
 
-    /* 1.3. Foto del Perfil */
-    .FotoPerfil {
-        /* La hacemos un poco más pequeña en el móvil para ahorrar espacio */
-        width: 150px; 
-        height: 150px; 
-        margin-top: 10px;
+    .foto-perfil {
+        width: 96px;
+        height: 96px;
+    }
+}
+
+/* Estilos de impresión (PDF limpio) */
+@media print {
+    .no-print {
+        display: none !important;
     }
 
-    /* 1.4. Redes Sociales */
-    .Redes {
-        /* Alinea los enlaces de redes a la izquierda para una mejor lectura */
-        align-items: flex-start; 
-        padding-left: 0; 
+    body {
+        background: #FFFFFF;
+        color: #111111;
+        font-size: 10.5pt;
     }
-    
-    /* 1.5. Habilidades (Iconos) */
-    .habilidades ul {
-        /* Asegura que los íconos se envuelvan y se centren bien en el espacio disponible */
-        flex-wrap: wrap; 
-        justify-content: center; 
+
+    .contenedor-principal {
+        margin: 0;
+        padding: 0;
+        border: none;
+        box-shadow: none;
+        max-width: none;
     }
-    
-    .habilidades li i {
-        /* Reduce ligeramente el tamaño del ícono */
-        font-size: 28px; 
+
+    section {
+        break-inside: avoid;
+        margin-bottom: 1.1rem;
     }
-    
-    /* 1.6. Botones Fijos (Tema e Idioma) */
-    #btnTema, #btnidioma {
-        /* Reduce el padding para que no sean tan grandes en la esquina */
-        padding: 6px 10px;
-        font-size: 12px;
+
+    .proyecto-img-wrap {
+        display: none;
     }
 }
